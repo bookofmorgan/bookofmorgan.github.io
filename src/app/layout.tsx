@@ -48,9 +48,10 @@ export const metadata: Metadata = {
     description:
       "Morgan Swan builds tools that help people understand themselves through their own words: a digital twin built from personal journals, a voice memo pipeline and research on language, memory and self-concept.",
   },
+  // Preview: noindex until Morgan approves content. Flip to true at domain switch.
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
   },
 };
 
