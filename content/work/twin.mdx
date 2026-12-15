@@ -11,15 +11,25 @@ order: 1
 
 ## The question
 
-My working hypothesis is that the brain is a prediction engine. Before every choice it runs a forecast: if I do X, it will lead to Y. Most of those forecasts were learned early from a handful of experiences. They run without being noticed. Many are out of date. Some are maladaptive, steering me away from what would be good for me or toward what won't. A sentence like "I have to finish this before I'm allowed to rest" doesn't feel like a prediction when you write it. It feels like a fact.
+"I have to finish this before I'm allowed to rest." That sentence doesn't feel like a prediction when you write it. It feels like a fact.
 
-If a person could see those predictions, understand where they came from and reshape the ones that are wrong, they would have real control over how they act. I think that may be the most useful skill a person can learn. So the question is practical. Can someone find their predictions in their own words, test them against evidence and rewrite them? And what should software do in that process, if anything?
+My working hypothesis is that the brain is a prediction engine. Before every choice it runs a forecast: if I do X, it will lead to Y. Most of those forecasts were learned early from a handful of experiences. They run without being noticed. Many are out of date and some are maladaptive. Learning to see them, understand where they came from and reshape the wrong ones may be the most useful skill a person can have.
+
+So in October 2023 I started testing it on myself. Can I find my predictions in my own words, check them against my own record and rewrite them? And what should software do in that process, if anything?
+
+## One prediction, caught
+
+If you had asked me before I started whether my life had been mostly good or mostly hard, I would have said hard. A few experiences had been heavy enough to colour everything else.
+
+Later I split my record in two: what had filled me and what had drained me. Then I counted. The filling side was nearly twice as long: 389 episodes against 206. A few vivid memories had been standing in for the whole count. Psychologists call this negativity bias. Knowing the term didn't change how I saw my life. Counting my own episodes did.
+
+That is the pattern the rest of this project tries to repeat: a belief that feels like a fact meets evidence from the person's own record and gives way.
 
 ## How it started, by hand
 
-The method ran on notes and spreadsheets for two and a half years before there was any code. In October 2023 I started writing short episodes from across my life. Alongside them ran a daily journal in a fixed format: place, date, whether the day was filling or draining, a line or two about why. I talked through the episodes that carried the most weight as voice memos, transcribed them and edited the transcripts into two long documents. One holds what fills me. The other holds what drains me.
+The method ran on notes and spreadsheets for two and a half years before there was any code. I wrote short episodes from across my life. Alongside them ran a daily journal in a fixed format: place, date, whether the day was filling or draining, a line or two about why. I talked through the episodes that carried the most weight as voice memos, transcribed them and edited the transcripts into two long documents. One holds what fills me. The other holds what drains me.
 
-Then I read them the way a researcher reads interview data. I tagged themes by hand at about a hundred paragraphs an hour and tallied the results. Some totals matched my picture of myself. Others didn't. A trait I was sure defined me came out far lower than I expected, so I treated it as a hypothesis to test instead of a fact. Alongside all of this I kept a meta journal: every method I tried, what it showed and where it stalled.
+Then I read them the way a researcher reads interview data, tagging themes by hand and tallying them. Some totals matched my picture of myself. Others didn't. A trait I was sure defined me came out far lower than I expected, so I treated it as a hypothesis to test instead of a fact. Alongside all of this I kept a meta journal: every method I tried, what it showed and where it stalled.
 
 ## The surprise was in the editing
 
@@ -29,9 +39,9 @@ The same thing happened later with machine tagging. When a tag felt wrong, rewor
 
 ## Why the AI doesn't interpret
 
-Over the winter of 2024 I tried to hand the synthesis to AI. I gave it the journals and reworked the prompt for weeks, framing the task around values, then jobs to be done, then concepts. Some of the output was sharp. One run drew tensions out of the material that I had only hinted at. None of it stuck. It read like a capable stranger describing me: accurate in places, missing what the psychologist Eugene Gendlin called the felt sense, the bodily recognition that a description fits.
+Over the winter of 2024 I tried to hand the synthesis to AI. I gave it the journals and reworked the prompt for weeks. One change, dropping the word "values" and framing the task around jobs to be done, produced a completely different synthesis. Some of it was sharp. Neither version stuck. Both read like a capable stranger describing me: accurate in places, missing what the psychologist Eugene Gendlin called the felt sense, the bodily recognition that a description fits.
 
-My reading of why is that self-knowledge behaves like any other learning. People remember and believe what they work out for themselves far better than what they're told. Learning research calls these the generation effect and desirable difficulties. The struggle of reading, sorting and arguing with your own evidence is the mechanism. Skip it and you get a label without the change.
+The output changed completely and the result didn't change at all. So the problem wasn't the prompt. My reading is that self-knowledge behaves like any other learning. People remember and believe what they work out for themselves far better than what they're told. Learning research calls these the generation effect and desirable difficulties. The struggle of reading, sorting and arguing with your own evidence is the mechanism. Skip it and you get a label without the change.
 
 That became a hard rule in the software. For personal journals, the system may parse, score, cluster and surface evidence. Only the person names what it means.
 
@@ -42,18 +52,18 @@ That became a hard rule in the software. For personal journals, the system may p
 The part I find most interesting is the path a finding takes from the raw record into how I spend my time.
 
 <Steps>
-  <Step title="Observed correlation">A pattern shows up in the record. Across 1,867 dated entries, I write on 92% of November days and 40% of June days, in 2024, 2025 and 2026 alike. The effect only holds when I'm at home. Away from home it disappears (rho = −0.02), which points to routine instead of weather.</Step>
+  <Step title="Observed correlation">A pattern shows up in the record, such as when I write and when I stop (below).</Step>
   <Step title="Causal pair">I write the prediction out myself as a circumstance and the outcome it leads to, such as "when I'm problem-solving, I feel alive". Each pair links back to the entries that support it, so nothing floats free of evidence.</Step>
   <Step title="Confidence ladder">Pairs move up by hand through four states: explicit, actionable, prioritised, applied. Related pairs roll up into beliefs, statements about who I am that rest on the pairs beneath them. The design allows exactly one gated action to mark a belief confirmed.</Step>
   <Step title="Study">Confirmed beliefs become flashcards: the belief on one side, the stories it rests on on the other, reviewed with spaced repetition. The aim is to have the new rule ready at the moment of choice, when the old one would fire.</Step>
   <Step title="Filter and generate">Beliefs decide what I work on. Every project carries a short why that links to the pairs and beliefs behind it. New projects start as "I want" statements that the record backs up.</Step>
 </Steps>
 
-By hand, this chain has run end to end. I wrote the "I want" statements from my tallies and chose what to build from them. In software it is partway there: 38 causal pairs and 3 beliefs are in the database, all on the first rung. The promotion action, flashcards and project links are specified and not yet live.
+By hand, this chain has run end to end. I wrote the "I want" statements from my tallies and chose what to build from them. In software it is only partway there (see below).
 
 ## What I built
 
-A pipeline that turns my journals into a database where every paragraph keeps its context and its link back to the source. On top of it sits a dashboard where I read, group and name what I find. Work on it started in March 2026 and has run to about 160 commits.
+A pipeline that turns my journals into a database where every paragraph keeps its context and its link back to the source. On top of it sits a dashboard where I read, group and name what I find. Work on it started in March 2026.
 
 <Steps>
   <Step title="Ingest">Raw journal text is split into sources, paragraphs and sentences. Only my own words go forward; quoted speech from other people is set aside.</Step>
@@ -61,26 +71,30 @@ A pipeline that turns my journals into a database where every paragraph keeps it
   <Step title="Human synthesis">In the dashboard I read a cluster and write the causal pair myself.</Step>
 </Steps>
 
-I built it with a small team of AI coding agents, each with a narrow scope. They coordinate through shared files: a boot file every agent reads first, a status file and signed entries, so any change can be traced to the agent that made it. I acted as the router between agents. The rule was to automate a handoff only after doing it by hand enough times to know what a good one looks like. The build has its own meta journal, which records what worked and what I had to undo.
+I built it with a small team of AI coding agents, each with a narrow scope. They coordinate through shared files: a boot file every agent reads first, a status file and signed entries, so any change can be traced to the agent that made it. I acted as the router between agents. The rule was to automate a handoff only after doing it by hand enough times to know what a good one looks like.
 
 ## What happened
 
 <Stats>
-  <Stat value="595" label="edited paragraphs in the database" />
+  <Stat value="389 vs 206" label="episodes that filled me against episodes that drained me" />
+  <Stat value="92% vs 40%" label="of November days against June days on which I journal, 2024 to 2026" />
   <Stat value="1,867" label="dated journal entries, Sep 2023 to Aug 2026" />
-  <Stat value="38" label="causal pairs written so far" />
 </Stats>
 
-A sentence-level language layer also runs over the corpus. It grew into its own project, the [voice flagging demo](/work/voice-flags/).
+The journalling gap held in all three years. My first guess was weather. But the effect only holds at home. Away from home the same correlation disappears (rho = −0.02, p = 0.75), so what changes in summer is my routine at home. Without the location written into each entry, that explanation would have been out of reach.
 
-The clearest result sits outside the database. Over 2024 and 2025 the meta journal records moments where an old reaction didn't fire and a new one ran in its place. One long-standing story I told about myself was rewritten and my choices changed with it. That is one person's self-report. It shows the method can work for someone, though not how often.
+The clearest result sits outside the database. The meta journal records old reactions failing to fire and new ones running in their place. In March 2025 I noticed I had stopped ruling myself out in advance. I was treating each opportunity as a hypothesis about whether it fit. That is one person's self-report. It shows the method can work for someone, though not how often.
+
+A sentence-level language layer also runs over the corpus. It grew into its own project, the [voice flagging demo](/work/voice-flags/).
 
 ## What didn't work
 
 The first clustering grouped paragraphs by surface words. Everything set in Qatar landed in one pile, though those paragraphs described seven different situations. I replaced raw-text clustering with short descriptions of the circumstance, which fixed it.
 
-The honest limits: this is one person, studied by that same person. The dated entries were surveyed but aren't loaded into the database yet, so the pipeline has no time series. I've also spent more time building the software than it would have taken me to reread my journals by hand. That cost is part of the finding.
+The software is behind the method. Ten causal pairs have been written in the dashboard so far, next to 28 older handwritten rules still waiting to be sorted. All of them sit on the first rung of the ladder, as do the three beliefs. Promotion, flashcards and project links are specified and not yet live. The dated entries were surveyed but aren't loaded into the database, so the pipeline has no time series.
+
+The honest limits: this is one person, studied by that same person. I've also spent more time building the software than it would have taken me to reread my journals by hand. That cost is part of the finding.
 
 ## What I'd study next
 
-Once the dated entries are in, the system can choose which past moments to bring back. That makes a real experiment possible: resurface different memories from a person's own record and track whether the way they describe themselves changes over weeks. I'd also want to test the editing effect directly. Does correcting your own transcript produce more insight than reading a clean one? It also needs to leave my laptop. I'd run it with other people, in more than one language.
+Once the dated entries are in, the system can choose which past moments to bring back. That makes a real experiment possible: resurface different memories from a person's own record and track whether the way they describe themselves changes over weeks. The counting result suggests where to start. Would someone who believes their life has been mostly hard see it differently after resurfacing a balanced sample of their own episodes? I'd also want to test the editing effect directly. Does correcting your own transcript produce more insight than reading a clean one? It also needs to leave my laptop. I'd run it with other people, in more than one language.

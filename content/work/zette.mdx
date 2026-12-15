@@ -17,7 +17,7 @@ How do people make sense of what their local council decides when almost every d
 
 Zette reads UK council agendas and minutes and produces a short weekly audio briefing with two hosts. Every spoken claim is traced to a quote in the source document.
 
-I co-created it with a developer I met at the hack day. He did most of the later engineering: about 83 of the 103 commits, including queueing, the refactor and the scheduler. I wrote the spec pack, the research corpus of 14 strands, the product brief and the pitch. I also wrote the first pipeline through the verify stage. That was 18 commits.
+I co-created it with a developer I met at the hack day. They did most of the later engineering: about 83 of the 103 commits, including queueing, the refactor and the scheduler. I wrote the spec pack, the research corpus of 14 strands, the product brief and the pitch. I also wrote the first pipeline through the verify stage. That was 18 commits.
 
 ## How it works
 
@@ -38,12 +38,9 @@ The second check exists because a quote can be real while the claim around it is
 
 The research pass on the day found two things that shaped the design. Both come from one sample, so I treat them as leads.
 
-<Stats>
-  <Stat value="193 of 193" label="sampled decisions were approvals" />
-  <Stat value="243 of 320" label="listed councils active in the last 30 days" />
-</Stats>
+In the sample we pulled, every one of 193 decisions was an approval. That changed the product. A summary of an approval is a summary of nothing. The useful thing to say is what departed from the usual pattern. Exceptions can be counted as facts instead of judged by a model.
 
-That changed the product. A summary of an approval is a summary of nothing. The useful thing to say is what departed from the usual pattern. Exceptions can be counted as facts instead of judged by a model. The gap in coverage also mattered: the archive looked national but was missing councils without telling anyone.
+The second finding was a gap. The archive looked national, but about a quarter of the councils it listed had published nothing in the previous month. Nothing said so. A resident relying on it would never know their council had gone quiet.
 
 The pipeline runs end to end locally for one London borough. I also like audio as a format here. Many people who care about a local decision will never read a 90-page committee pack.
 
