@@ -21,7 +21,18 @@ export default function HomePage() {
       <section className="pt-14 md:pt-24 pb-12">
         <div className="label mb-8">{hero.label}</div>
         <blockquote className="font-serif text-[30px] leading-[1.15] md:text-[52px] md:leading-[1.08] tracking-[-0.01em] text-text max-w-[22ch] md:max-w-[24ch]">
-          {hero.quote}
+          {hero.quote.map((part, i) =>
+            part.struck ? (
+              <del
+                key={i}
+                className="text-text-fade decoration-accent decoration-[3px] md:decoration-[4px]"
+              >
+                {part.text}
+              </del>
+            ) : (
+              <span key={i}>{part.text}</span>
+            ),
+          )}
         </blockquote>
         <div className="label mt-5">{hero.quoteSource}</div>
         <div className="mt-12 grid md:grid-cols-2 gap-6 md:gap-10 max-w-[900px]">
