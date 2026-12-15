@@ -1,9 +1,9 @@
 ---
 title: Digital Twin
-thesis: A sentence-level model of my own writing that surfaces evidence about how I think and leaves the interpretation to me.
+thesis: Three years of studying my own record, first by hand and then in software, to find the if/then rules I run on and rewrite the ones that no longer fit.
 role: Sole designer, builder and subject
-dates: "Mar 2026 to now"
-year: 2026
+dates: "Oct 2023 to now"
+year: 2023
 tags: [psychology, language, build]
 featured: true
 order: 1
@@ -11,47 +11,81 @@ order: 1
 
 ## The question
 
-I've kept a daily journal for years, in a fixed format: where I am, the date, whether the day was filling or draining, a line or two about why. I wanted to know what that record could tell me about the beliefs I run on. Most of them are invisible from the inside. A sentence like "I have to finish this before I'm allowed to rest" doesn't feel like a belief when you write it. It feels like a fact.
+I think the mind runs on if/then rules: when I do this, things happen that make me feel that. Most of them were laid down early and run without being noticed. A sentence like "I have to finish this before I'm allowed to rest" doesn't feel like a belief when you write it. It feels like a fact.
 
-So the question became practical. Can software read a person's own words closely enough to show them their patterns, without telling them what those patterns mean?
+So the question is practical. Can a person find those rules in their own words, test them against evidence and rewrite the ones that no longer serve them? And what should software do in that process, if anything?
 
-## What I built
+## How it started, by hand
 
-A pipeline that turns my journals into a database where every sentence carries structure, tone and context. On top of it sits a dashboard where I read, group and name what I find. I designed the system, wrote the specs stage by stage and built it with AI coding tools across about 160 commits. I'm also its only subject so far.
+The method ran on notes and spreadsheets for two and a half years before there was any code. In October 2023 I started writing short episodes from across my life. Alongside them ran a daily journal in a fixed format: place, date, whether the day was filling or draining, a line or two about why. I talked through the episodes that carried the most weight as voice memos, transcribed them and edited the transcripts into two long documents. One holds what fills me. The other holds what drains me.
+
+Then I read them the way a researcher reads interview data. I tagged themes by hand at about a hundred paragraphs an hour and tallied the results. Some totals matched my picture of myself. Others didn't. A trait I was sure defined me came out far lower than I expected, so I treated it as a hypothesis to test instead of a fact. Alongside all of this I kept a meta journal: every method I tried, what it showed and where it stalled.
+
+## The surprise was in the editing
+
+The voice memos were designed to be the effortless part. Talk freely, let the transcription catch it, tidy up later. Correcting the transcripts was supposed to be cleanup. It turned out to be where the insights happened, again and again. Going back over my own words slowly, fixing what the machine misheard, I kept catching what I had actually said and what it meant.
+
+The same thing happened later with machine tagging. When a tag felt wrong, rewording the paragraph until it said what I meant moved my thinking forward more than the tag ever did. Editing is thinking became a design principle for everything I've built since, VoiceWell included.
+
+## Why the AI doesn't interpret
+
+Over the winter of 2024 I tried to hand the synthesis to AI. I gave it the journals and reworked the prompt for weeks, framing the task around values, then jobs to be done, then concepts. Some of the output was sharp. One run drew tensions out of the material that I had only hinted at. None of it stuck. It read like a capable stranger describing me: accurate in places, missing what the psychologist Eugene Gendlin called the felt sense, the bodily recognition that a description fits.
+
+My reading of why is that self-knowledge behaves like any other learning. People remember and believe what they work out for themselves far better than what they're told. Learning research calls these the generation effect and desirable difficulties. The struggle of reading, sorting and arguing with your own evidence is the mechanism. Skip it and you get a label without the change.
+
+That became a hard rule in the software. For personal journals, the system may parse, score, cluster and surface evidence. Only the person names what it means.
 
 <Quote attribution="Design rule, March 2026">The system should surface the evidence and ask questions. The user does the cognitive work.</Quote>
 
-## How it works
+## From pattern to project
+
+The part I find most interesting is the path a finding takes from the raw record into how I spend my time.
+
+<Steps>
+  <Step title="Observed correlation">A pattern shows up in the record. Across 1,867 dated entries, I write on 92% of November days and 40% of June days, in 2024, 2025 and 2026 alike. The effect only holds when I'm at home. Away from home it disappears (rho = −0.02), which points to routine instead of weather.</Step>
+  <Step title="Causal pair">I write the rule myself as a circumstance and an effect, such as "when I'm problem-solving, I feel alive". Each pair links back to the entries that support it, so nothing floats free of evidence.</Step>
+  <Step title="Confidence ladder">Pairs move up by hand through four states: explicit, actionable, prioritised, applied. Related pairs roll up into beliefs, statements about who I am that rest on the pairs beneath them. The design allows exactly one gated action to mark a belief confirmed.</Step>
+  <Step title="Study">Confirmed beliefs become flashcards: the belief on one side, the stories it rests on on the other, reviewed with spaced repetition. The aim is to have the new rule ready at the moment of choice, when the old one would fire.</Step>
+  <Step title="Filter and generate">Beliefs decide what I work on. Every project carries a short why that links to the pairs and beliefs behind it. New projects start as "I want" statements that the record backs up.</Step>
+</Steps>
+
+By hand, this chain has run end to end. I wrote the "I want" statements from my tallies and chose what to build from them. In software it is partway there: 38 causal pairs and 3 beliefs are in the database, all on the first rung. The promotion action, flashcards and project links are specified and not yet live.
+
+## What I built
+
+A pipeline that turns my journals into a database where every sentence carries structure, tone and context. On top of it sits a dashboard where I read, group and name what I find. Work on it started in March 2026 and has run to about 160 commits.
 
 <Steps>
   <Step title="Ingest">Raw journal text is split into sources, paragraphs and sentences. Only my own sentences are analysed; quoted speech from other people is set aside.</Step>
   <Step title="Grammar">Each sentence is parsed for subject, tense, voice, negation and modality. "I must", "I can't" and "they always" look very different at this level.</Step>
   <Step title="Tone">Each sentence gets sentiment scores and a hedging score, so I can see where I soften or overstate.</Step>
-  <Step title="Language patterns">A language model checks each paragraph for six patterns drawn from cognitive therapy: identity-binding, absolutising, obligation-internalisation, helplessness, self-blame and catastrophising. It stays silent on clean text and never flags a belief I describe having left behind.</Step>
+  <Step title="Language patterns">A language model checks each paragraph for six patterns drawn from cognitive therapy: identity-binding, absolutising, obligation-internalisation, helplessness, self-blame and catastrophising. It stays silent on clean text and never flags a belief I describe having left behind. This is the one place a model is allowed to write a judgement. Even then it only raises a flag for me to look at.</Step>
   <Step title="Circumstances">Each paragraph is described by its theme, activity and the people in it. Those descriptions are embedded and clustered, so situations that feel alike end up together.</Step>
-  <Step title="Human synthesis">In the dashboard I read a cluster and write a cause and effect pair myself: this kind of situation tends to fill or drain me. Each pair links back to the real entries that support it.</Step>
+  <Step title="Human synthesis">In the dashboard I read a cluster and write the causal pair myself.</Step>
 </Steps>
+
+I built it with a small team of AI coding agents, each with a narrow scope. They coordinate through shared files: a boot file every agent reads first, a status file and signed entries, so any change can be traced to the agent that made it. I acted as the router between agents. The rule was to automate a handoff only after doing it by hand enough times to know what a good one looks like. The build has its own meta journal, which records what worked and what I had to undo.
 
 ## What happened
 
 <Stats>
   <Stat value="2,244" label="sentences analysed, from 595 paragraphs" />
   <Stat value="74" label="language patterns flagged across six categories" />
-  <Stat value="10" label="life chapters mapped, childhood to now" />
+  <Stat value="1,867" label="dated journal entries, Sep 2023 to Aug 2026" />
 </Stats>
 
 Obligation-internalisation was the most common pattern in my writing, with 22 flags, followed by helplessness and self-blame at 18 each. Counted like that, a vague sense that I'm hard on myself becomes something I can point at and question.
 
-Each stage has its own automated checks that run before the next stage starts. The database lives on my machine.
+The clearest result sits outside the database. Over 2024 and 2025 the meta journal records moments where an old reaction didn't fire and a new one ran in its place. One long-standing story I told about myself was rewritten and my choices changed with it. That is one person's self-report. It shows the method can work for someone, though not how often.
 
 ## What didn't work
 
-My first design had a language model extract themes, emotions and beliefs from every paragraph. I scrapped it before building it in full, because it automated away the thinking that makes reflection useful. If the machine names the pattern, I learn its label and nothing else.
-
 The first clustering grouped paragraphs by surface words. Everything set in Qatar landed in one pile, though those paragraphs described seven different situations. I replaced raw-text clustering with short descriptions of the circumstance, which fixed it.
 
-The pattern detector works poorly on text I had already edited, where it produces flags that are technically right and useless. It belongs on raw daily entries. And the honest limit: this is one person, rated by one person. No second rater has checked the flags. The dated journal record of close to 1,900 entries over three years isn't loaded yet, so there is no time series. I've also spent more time building it than it would have taken me to read my journals by hand. That cost is part of the finding.
+The pattern detector works poorly on text I had already edited, where it produces flags that are technically right and useless. It belongs on raw daily entries.
+
+The honest limits: this is one person, rated by one person. No second rater has checked the flags. The dated entries were surveyed but aren't loaded into the database yet, so the pipeline has no time series. I've also spent more time building the software than it would have taken me to reread my journals by hand. That cost is part of the finding.
 
 ## What I'd study next
 
-Once the dated entries are in, the system can choose which past moments to bring back. That makes a real experiment possible: resurface different memories from a person's own record and track whether the way they describe themselves changes over weeks. It also needs to leave my laptop. I'd want to run it with other people, in more than one language, with a second human checking what the detector flags.
+Once the dated entries are in, the system can choose which past moments to bring back. That makes a real experiment possible: resurface different memories from a person's own record and track whether the way they describe themselves changes over weeks. I'd also want to test the editing effect directly. Does correcting your own transcript produce more insight than reading a clean one? It also needs to leave my laptop. I'd run it with other people, in more than one language, with a second human checking what the detector flags.
