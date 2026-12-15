@@ -53,13 +53,10 @@ By hand, this chain has run end to end. I wrote the "I want" statements from my 
 
 ## What I built
 
-A pipeline that turns my journals into a database where every sentence carries structure, tone and context. On top of it sits a dashboard where I read, group and name what I find. Work on it started in March 2026 and has run to about 160 commits.
+A pipeline that turns my journals into a database where every paragraph keeps its context and its link back to the source. On top of it sits a dashboard where I read, group and name what I find. Work on it started in March 2026 and has run to about 160 commits.
 
 <Steps>
-  <Step title="Ingest">Raw journal text is split into sources, paragraphs and sentences. Only my own sentences are analysed; quoted speech from other people is set aside.</Step>
-  <Step title="Grammar">Each sentence is parsed for subject, tense, voice, negation and modality. "I must", "I can't" and "they always" look very different at this level.</Step>
-  <Step title="Tone">Each sentence gets sentiment scores and a hedging score, so I can see where I soften or overstate.</Step>
-  <Step title="Language patterns">A language model checks each paragraph for six patterns drawn from cognitive therapy: identity-binding, absolutising, obligation-internalisation, helplessness, self-blame and catastrophising. It stays silent on clean text and never flags a belief I describe having left behind. This is the one place a model is allowed to write a judgement. Even then it only raises a flag for me to look at.</Step>
+  <Step title="Ingest">Raw journal text is split into sources, paragraphs and sentences. Only my own words go forward; quoted speech from other people is set aside.</Step>
   <Step title="Circumstances">Each paragraph is described by its theme, activity and the people in it. Those descriptions are embedded and clustered, so situations that feel alike end up together.</Step>
   <Step title="Human synthesis">In the dashboard I read a cluster and write the causal pair myself.</Step>
 </Steps>
@@ -69,12 +66,12 @@ I built it with a small team of AI coding agents, each with a narrow scope. They
 ## What happened
 
 <Stats>
-  <Stat value="2,244" label="sentences analysed, from 595 paragraphs" />
-  <Stat value="74" label="language patterns flagged across six categories" />
+  <Stat value="595" label="edited paragraphs in the database" />
   <Stat value="1,867" label="dated journal entries, Sep 2023 to Aug 2026" />
+  <Stat value="38" label="causal pairs written so far" />
 </Stats>
 
-Obligation-internalisation was the most common pattern in my writing, with 22 flags, followed by helplessness and self-blame at 18 each. Counted like that, a vague sense that I'm hard on myself becomes something I can point at and question.
+A sentence-level language layer also runs over the corpus. It grew into its own project, the [voice flagging demo](/work/voice-flags/).
 
 The clearest result sits outside the database. Over 2024 and 2025 the meta journal records moments where an old reaction didn't fire and a new one ran in its place. One long-standing story I told about myself was rewritten and my choices changed with it. That is one person's self-report. It shows the method can work for someone, though not how often.
 
@@ -82,10 +79,8 @@ The clearest result sits outside the database. Over 2024 and 2025 the meta journ
 
 The first clustering grouped paragraphs by surface words. Everything set in Qatar landed in one pile, though those paragraphs described seven different situations. I replaced raw-text clustering with short descriptions of the circumstance, which fixed it.
 
-The pattern detector works poorly on text I had already edited, where it produces flags that are technically right and useless. It belongs on raw daily entries.
-
-The honest limits: this is one person, rated by one person. No second rater has checked the flags. The dated entries were surveyed but aren't loaded into the database yet, so the pipeline has no time series. I've also spent more time building the software than it would have taken me to reread my journals by hand. That cost is part of the finding.
+The honest limits: this is one person, studied by that same person. The dated entries were surveyed but aren't loaded into the database yet, so the pipeline has no time series. I've also spent more time building the software than it would have taken me to reread my journals by hand. That cost is part of the finding.
 
 ## What I'd study next
 
-Once the dated entries are in, the system can choose which past moments to bring back. That makes a real experiment possible: resurface different memories from a person's own record and track whether the way they describe themselves changes over weeks. I'd also want to test the editing effect directly. Does correcting your own transcript produce more insight than reading a clean one? It also needs to leave my laptop. I'd run it with other people, in more than one language, with a second human checking what the detector flags.
+Once the dated entries are in, the system can choose which past moments to bring back. That makes a real experiment possible: resurface different memories from a person's own record and track whether the way they describe themselves changes over weeks. I'd also want to test the editing effect directly. Does correcting your own transcript produce more insight than reading a clean one? It also needs to leave my laptop. I'd run it with other people, in more than one language.

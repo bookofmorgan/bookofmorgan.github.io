@@ -2,7 +2,7 @@
 title: Voice flagging demo
 thesis: A web page that listens to someone speak and flags language patterns linked to low mood as a prompt for a conversation with a professional.
 role: Designer and director of the build
-dates: "May 2026"
+dates: "Apr to Jul 2026"
 year: 2026
 tags: [mental health, voice, safety]
 featured: true
@@ -13,13 +13,30 @@ order: 3
 
 Could a person's own speech give an early signal that a conversation with a professional is worth having? And could software show that signal live without ever claiming to know what is wrong with them? I wanted to find out what a safe version of that interaction feels like.
 
+## Where it started
+
+The detector began inside my [Digital Twin](/work/twin/), as the layer that reads my journals one sentence at a time.
+
+<Steps>
+  <Step title="Grammar">spaCy parses each sentence for subject, tense, voice, negation and modality. "I must", "I can't" and "they always" look very different at this level.</Step>
+  <Step title="Tone">VADER and the NRC emotion lexicon score sentiment and emotion. A word list counts hedges, so I can see where I soften or overstate.</Step>
+  <Step title="Language patterns">A language model checks each paragraph for six patterns drawn from cognitive therapy: identity-binding, absolutising, obligation-internalisation, helplessness, self-blame and catastrophising. It stays silent on clean text and never flags a belief the writer describes having left behind. It raises a flag for the person to look at. It never draws a conclusion.</Step>
+</Steps>
+
+<Stats>
+  <Stat value="2,244" label="sentences of my own writing analysed" />
+  <Stat value="74" label="patterns flagged across the six categories" />
+</Stats>
+
+On my own journals, obligation-internalisation was the most common pattern, with 22 flags, followed by helplessness and self-blame at 18 each. Counted like that, a vague sense that I'm hard on myself becomes something I can point at and question. That made me wonder whether the same signal could be read from speech as it happens.
+
 ## What I built
 
 I built this for a health-tech founder working on mental-health screening. It is a single web page. You speak. A traffic light changes as you go. Each flag comes with a short reason, so the person sees which words triggered it.
 
 I designed and directed the build, with AI coding tools. They wrote much of the code. My own work was the specification, the safety rules and the decision about who is allowed to set the light.
 
-The detector is a port of the harmful-language module from my Digital Twin. It looks for six categories of language: identity-binding, absolutising, obligation-internalisation, helplessness, self-blame and catastrophising. These are my own categories. They are not a standard clinical instrument.
+The detector is a port of that journal module. The six categories are my own. They are not a standard clinical instrument.
 
 <Quote attribution="Design rule, 2026">This surfaces signals worth a human check-in. It is not a diagnosis.</Quote>
 
@@ -44,7 +61,7 @@ The demo worked end to end as a prototype. I did not measure how often the flags
 
 ## What didn't work
 
-It has never been checked against clinicians or against labelled data. I cannot say how often a flag is correct. I cannot say how many real signals it misses. The six categories come from my own reading of my own writing. It works in English only. It is a demo. The pre-filter is deliberately cautious, so it will let some patterns through.
+It has never been checked against clinicians or against labelled data. I cannot say how often a flag is correct. I cannot say how many real signals it misses. The six categories come from my own reading of my own writing. No second rater has checked the flags. On text that has already been edited, the detector produces flags that are technically right and useless. It belongs on raw speech and raw daily entries. It works in English only. It is a demo. The pre-filter is deliberately cautious, so it will let some patterns through.
 
 There is also a harder limit. A red light on a screen can still feel like a verdict, whatever the report says. I wrote the safety rules into the design, but I have not tested how a person feels when the light turns.
 
