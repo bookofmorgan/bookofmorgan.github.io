@@ -5,7 +5,7 @@
 export const hero = {
   label: "designer and builder · psychology, language and ai",
   quote:
-    "Writing allows you to take back control. It is the shell terminal to the inner workings of your mind.",
+    "Your mind is not to be trusted. Writing allows you to take back control. It is the shell terminal to the inner voice.",
   quoteSource: "from my notes, March 2026",
   intro: [
     "I'm a designer and builder working where psychology, language and AI meet. Since 2023 I've been studying my own journals and voice memos, first by hand and then with a digital twin I built for it. I'm testing whether a person can find the predictions they live by in their own words and rewrite the ones that are wrong, with software that shows the evidence and leaves the meaning to them.",
