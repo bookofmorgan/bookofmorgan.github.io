@@ -9,7 +9,7 @@ export const hero = {
   quoteSource: "from my notes, March 2026",
   intro: [
     "I'm a designer and builder working where psychology, language and AI meet. For the past year I've been building a digital twin from my own journals and voice memos. I'm testing what happens when software shows you your own words and leaves the meaning to you.",
-    "Before that I taught communication for close to a decade and built early products in healthcare, security and education. I grew up in Lviv, moved to the UK as a teenager and now live in Barcelona.",
+    "Before that I taught communication for close to a decade and built early products in healthcare, security and education. I grew up in Lviv, moved to the UK as a teenager and at some point fell in love with Barcelona.",
   ],
 };
 
