@@ -21,7 +21,7 @@ So in October 2023 I started testing it on myself. Can I find my predictions in 
 
 If you had asked me before I started whether my life had been mostly good or mostly hard, I would have said hard. A few experiences had been heavy enough to colour everything else.
 
-Later I split my record in two: what had filled me and what had drained me. Then I counted. The filling side was nearly twice as long: 389 episodes against 206. A few vivid memories had been standing in for the whole count. Psychologists call this negativity bias. Knowing the term didn't change how I saw my life. Counting my own episodes did.
+Later I split my record in two: what had filled me and what had drained me. Then I counted: 389 paragraphs about what filled me against 206 about what drained me. A paragraph is roughly one episode and I chose what to record, so this is a sample and not a census. A few vivid memories had been standing in for the whole count. Psychologists call this negativity bias. Knowing the term didn't change how I saw my life. Counting my own record did.
 
 That is the pattern the rest of this project tries to repeat: a belief that feels like a fact meets evidence from the person's own record and gives way.
 
@@ -35,13 +35,13 @@ Then I read them the way a researcher reads interview data, tagging themes by ha
 
 The voice memos were designed to be the effortless part. Talk freely, let the transcription catch it, tidy up later. Correcting the transcripts was supposed to be cleanup. It turned out to be where the insights happened, again and again. Going back over my own words slowly, fixing what the machine misheard, I kept catching what I had actually said and what it meant.
 
-The same thing happened later with machine tagging. When a tag felt wrong, rewording the paragraph until it said what I meant moved my thinking forward more than the tag ever did. Editing is thinking became a design principle for everything I've built since, VoiceWell included.
+Machine tagging repeated it later. Rewording a paragraph until a tag fit moved my thinking more than the tag did. Editing is thinking became a design principle for everything I've built since, VoiceWell included.
 
 ## Why the AI doesn't interpret
 
 Over the winter of 2024 I tried to hand the synthesis to AI. I gave it the journals and reworked the prompt for weeks. One change, dropping the word "values" and framing the task around jobs to be done, produced a completely different synthesis. Some of it was sharp. Neither version stuck. Both read like a capable stranger describing me: accurate in places, missing what the psychologist Eugene Gendlin called the felt sense, the bodily recognition that a description fits.
 
-The output changed completely and the result didn't change at all. So the problem wasn't the prompt. My reading is that self-knowledge behaves like any other learning. People remember and believe what they work out for themselves far better than what they're told. Learning research calls these the generation effect and desirable difficulties. The struggle of reading, sorting and arguing with your own evidence is the mechanism. Skip it and you get a label without the change.
+The output changed completely and the result didn't change at all. So the problem probably wasn't the prompt. My reading is that self-knowledge behaves like any other learning. People remember and believe what they work out for themselves far better than what they're told. Learning research calls these the generation effect and desirable difficulties. My best explanation is that the struggle of reading, sorting and arguing with your own evidence is the mechanism. Skip it and you get a label without the change.
 
 That became a hard rule in the software. For personal journals, the system may parse, score, cluster and surface evidence. Only the person names what it means.
 
@@ -76,14 +76,14 @@ I built it with a small team of AI coding agents, each with a narrow scope. They
 ## What happened
 
 <Stats>
-  <Stat value="389 vs 206" label="episodes that filled me against episodes that drained me" />
-  <Stat value="92% vs 40%" label="of November days against June days on which I journal, 2024 to 2026" />
+  <Stat value="389 vs 206" label="paragraphs I wrote about what filled me against what drained me" />
+  <Stat value="92% vs 40%" label="share of days I journaled, November against June, across three years" />
   <Stat value="1,867" label="dated journal entries, Sep 2023 to Aug 2026" />
 </Stats>
 
-The journalling gap held in all three years. My first guess was weather. But the effect only holds at home. Away from home the same correlation disappears (rho = −0.02, p = 0.75), so what changes in summer is my routine at home. Without the location written into each entry, that explanation would have been out of reach.
+The gap held in every November and every June. My first guess was weather. But the effect only holds at home. The test uses the 1,022 entries that name a place. Away from home the correlation disappears (rho = −0.02, p = 0.75). Fewer entries were written away from home. A null also can't prove a cause. So this points at my routine at home without settling it. Without the location written into each entry, even that much would have been out of reach.
 
-The clearest result sits outside the database. The meta journal records old reactions failing to fire and new ones running in their place. In March 2025 I noticed I had stopped ruling myself out in advance. I was treating each opportunity as a hypothesis about whether it fit. That is one person's self-report. It shows the method can work for someone, though not how often.
+The result I care most about sits outside the database. The meta journal records old reactions failing to fire and new ones running in their place. In March 2025 I noticed I had stopped ruling myself out in advance. I was treating each opportunity as a hypothesis about whether it fit. That is one person's self-report. It shows the method can work for someone, though not how often.
 
 A sentence-level language layer also runs over the corpus. It grew into its own project, the [voice flagging demo](/work/voice-flags/).
 
@@ -91,10 +91,10 @@ A sentence-level language layer also runs over the corpus. It grew into its own 
 
 The first clustering grouped paragraphs by surface words. Everything set in Qatar landed in one pile, though those paragraphs described seven different situations. I replaced raw-text clustering with short descriptions of the circumstance, which fixed it.
 
-The software is behind the method. Ten causal pairs have been written in the dashboard so far, next to 28 older handwritten rules still waiting to be sorted. All of them sit on the first rung of the ladder, as do the three beliefs. Promotion, flashcards and project links are specified and not yet live. The dated entries were surveyed but aren't loaded into the database, so the pipeline has no time series.
+The software is behind the method. Ten causal pairs have been written in the dashboard so far, next to 28 older handwritten rules. The ten new pairs sit on the first rung, as do the three beliefs. The 28 older rules were written before there was a ladder and still need sorting. Promotion, flashcards and project links are specified and not yet live. The dated entries were surveyed but aren't loaded into the database, so the pipeline has no time series.
 
 The honest limits: this is one person, studied by that same person. I've also spent more time building the software than it would have taken me to reread my journals by hand. That cost is part of the finding.
 
 ## What I'd study next
 
-Once the dated entries are in, the system can choose which past moments to bring back. That makes a real experiment possible: resurface different memories from a person's own record and track whether the way they describe themselves changes over weeks. The counting result suggests where to start. Would someone who believes their life has been mostly hard see it differently after resurfacing a balanced sample of their own episodes? I'd also want to test the editing effect directly. Does correcting your own transcript produce more insight than reading a clean one? It also needs to leave my laptop. I'd run it with other people, in more than one language.
+Once the dated entries are in, the system can choose which past moments to bring back. That makes a real experiment possible: resurface different memories from a person's own record and track whether the way they describe themselves changes over weeks. The counting result suggests where to start. Would someone who believes their life has been mostly hard see it differently after resurfacing a sample of their own episodes that matches the real ratio in their record? I'd also want to test the editing effect directly. Does correcting your own transcript produce more insight than reading a clean one? It also needs to leave my laptop. I'd run it with other people, in more than one language.
