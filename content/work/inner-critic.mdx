@@ -1,6 +1,6 @@
 ---
 title: Inner Critic, Live
-thesis: A web page that listens to someone speak and flags language patterns linked to low mood as a prompt for a conversation with a professional.
+thesis: Speak and see your inner critic flagged as you go, with a reason for every flag and a pointer to a professional, never a diagnosis.
 role: Designer and director of the build
 dates: "Apr to Jul 2026"
 year: 2026
@@ -23,11 +23,11 @@ The detector began inside my [Digital Twin](/work/twin/), as the layer that read
   <Step title="Language patterns">A language model checks each paragraph for six patterns drawn from cognitive therapy: identity-binding, absolutising, obligation-internalisation, helplessness, self-blame and catastrophising. It stays silent on clean text and never flags a belief the writer describes having left behind. It raises a flag for the person to look at. It never draws a conclusion.</Step>
 </Steps>
 
-Across 2,244 sentences of my own journals it raised 74 flags. Obligation-internalisation was the most common pattern, with 22 flags, followed by helplessness and self-blame at 18 each. Counted like that, a vague sense that I'm hard on myself becomes something I can point at and question. That made me wonder whether the same signal could be read from speech as it happens.
+Across 2,244 sentences of my own journals it raised 74 flags. Obligation-internalisation was the most common pattern, with 22 flags, followed by helplessness and self-blame at 18 each. Counted like that, a vague sense that I'm hard on myself becomes something I can point at and question. That is the inner critic, written down. It made me wonder whether the same voice could be caught in speech as it happens.
 
 ## What I built
 
-I built this for a health-tech founder working on mental-health screening. It is a single web page. You speak. A traffic light changes as you go. Each flag comes with a short reason, so the person sees which words triggered it.
+I built it as a demo for a health-tech founder working on mental-health screening. It is a single web page. You speak. A traffic light changes as you go. Each flag comes with a short reason, so you see which of your words triggered it. The meaning stays with you, as it does in the Twin.
 
 I designed and directed the build, with AI coding tools. They wrote much of the code. My own work was the specification, the safety rules and the decision about who is allowed to set the light.
 
@@ -52,11 +52,11 @@ I kept word counts away from the light on purpose. My design judgement was that 
 
 ## What happened
 
-The demo worked end to end as a prototype. I did not measure how often the flags were right, so I have no accuracy number to give. I also did not record whether it was shown to the founder or what came of it.
+It works end to end as a prototype. I haven't measured how often the flags are right, so there is no accuracy number to give.
 
 ## What didn't work
 
-It has never been checked against clinicians or against labelled data. I cannot say how often a flag is correct. I cannot say how many real signals it misses. The six categories come from my own reading of my own writing. No second rater has checked the flags. On text that has already been edited, the detector produces flags that are technically right and useless. It belongs on raw speech and raw daily entries. It works in English only. It is a demo. The pre-filter is deliberately cautious, so it will let some patterns through.
+It has never been checked against clinicians or against labelled data. I cannot say how often a flag is correct. I cannot say how many real signals it misses. The six categories come from my own reading of my own writing. No second rater has checked the flags. On text that has already been edited, the detector produces flags that are technically right and useless. It belongs on raw speech and raw daily entries. It works in English only. The pre-filter is deliberately cautious, so it will let some patterns through.
 
 There is also a harder limit. A red light on a screen can still feel like a verdict, whatever the report says. I wrote the safety rules into the design, but I have not tested how a person feels when the light turns.
 

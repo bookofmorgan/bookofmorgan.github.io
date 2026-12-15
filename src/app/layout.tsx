@@ -33,11 +33,11 @@ export const metadata: Metadata = {
     template: "%s · Morgan Swan",
   },
   description:
-    "Morgan Swan builds tools that help people understand themselves through their own words: a digital twin built from personal journals, a voice memo pipeline and research on language, memory and self-concept.",
+    "Morgan Swan builds tools that help people understand themselves through their own words: a digital twin built from personal journals, a voice note pipeline and research on language, memory and self-concept.",
   openGraph: {
     title: "Morgan Swan · psychology, language and AI",
     description:
-      "Morgan Swan builds tools that help people understand themselves through their own words: a digital twin built from personal journals, a voice memo pipeline and research on language, memory and self-concept.",
+      "Morgan Swan builds tools that help people understand themselves through their own words: a digital twin built from personal journals, a voice note pipeline and research on language, memory and self-concept.",
     url: SITE_URL,
     siteName: "Morgan Swan",
     type: "website",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Morgan Swan",
     description:
-      "Morgan Swan builds tools that help people understand themselves through their own words: a digital twin built from personal journals, a voice memo pipeline and research on language, memory and self-concept.",
+      "Morgan Swan builds tools that help people understand themselves through their own words: a digital twin built from personal journals, a voice note pipeline and research on language, memory and self-concept.",
   },
   // Preview: noindex until Morgan approves content. Flip to true at domain switch.
   robots: {
