@@ -34,89 +34,56 @@ export default async function WorkPage({ params }: PageProps) {
   const { default: MDXContent } = await import(`@/../content/work/${slug}.mdx`);
   const components = useMDXComponents();
 
-  const related = all
-    .filter((w) => w.slug !== slug)
-    .slice(0, 2);
+  const featured = all.filter((w) => w.frontmatter.featured);
+  const idx = featured.findIndex((w) => w.slug === slug);
+  const next = idx >= 0 ? featured[(idx + 1) % featured.length] : undefined;
+  const num = idx >= 0 ? `${String(idx + 1).padStart(2, "0")} / ${String(featured.length).padStart(2, "0")}` : null;
+  const fm = item.frontmatter;
 
   return (
-    <article className="max-w-[1180px] mx-auto px-6 md:px-10 pt-12 md:pt-20 pb-24">
-      {/* HERO */}
-      <header className="border-b border-border pb-12 mb-16">
-        <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-text-dim mb-8 flex flex-wrap items-center gap-1.5">
-          <Link href="/work" className="hover:text-accent transition-colors">
-            ← work
+    <article className="max-w-[1080px] mx-auto px-5 md:px-10 pt-10 md:pt-16 pb-16">
+      <header className="pb-10 mb-10 border-b border-border">
+        <div className="label mb-10 flex items-center gap-3">
+          <Link href="/#work" className="hover:text-accent transition-colors min-h-[44px] flex items-center">
+            ← all work
           </Link>
-          <span className="text-text-fade">/</span>
-          <span>{slug}.mdx</span>
+          {num && <span>{num}</span>}
         </div>
-        <h1 className="font-sans text-4xl md:text-6xl font-medium tracking-tight mb-6 leading-[1.05]">
-          {item.frontmatter.title}
+        <h1 className="font-serif text-[40px] md:text-[64px] leading-[1.05] tracking-[-0.01em] text-text mb-6">
+          {fm.title}
         </h1>
-        <p className="font-sans text-xl md:text-2xl text-text-dim leading-snug max-w-[60ch] mb-10">
-          {item.frontmatter.thesis}
+        <p className="font-serif text-[21px] md:text-[26px] leading-[1.35] text-text-dim max-w-[40ch] mb-10">
+          {fm.thesis}
         </p>
-        <dl className="grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-8 font-mono text-xs">
+        <dl className="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-8 max-w-[760px]">
           <div>
-            <dt className="text-text-fade uppercase tracking-widest text-[10px] mb-1.5">
-              role
-            </dt>
-            <dd className="text-text">{item.frontmatter.role}</dd>
+            <dt className="label mb-1">dates</dt>
+            <dd className="text-[15px] text-text">{fm.dates ?? fm.year}</dd>
           </div>
           <div>
-            <dt className="text-text-fade uppercase tracking-widest text-[10px] mb-1.5">
-              year
-            </dt>
-            <dd className="text-text">{item.frontmatter.year}</dd>
+            <dt className="label mb-1">role</dt>
+            <dd className="text-[15px] text-text">{fm.role}</dd>
           </div>
-          <div className="col-span-2 md:col-span-2">
-            <dt className="text-text-fade uppercase tracking-widest text-[10px] mb-1.5">
-              tags
-            </dt>
-            <dd className="text-text flex flex-wrap gap-1.5">
-              {item.frontmatter.tags.map((t) => (
-                <span
-                  key={t}
-                  className="border border-border-bright px-2 py-0.5 lowercase"
-                >
-                  {t}
-                </span>
-              ))}
-            </dd>
+          <div className="col-span-2 md:col-span-1">
+            <dt className="label mb-1">about</dt>
+            <dd className="text-[15px] text-text">{fm.tags.join(" · ")}</dd>
           </div>
         </dl>
       </header>
 
-      {/* CONTENT */}
-      <MdxRevealer className="prose-content">
+      <MdxRevealer className="prose-content md:pl-[232px]">
         <MDXContent components={components} />
       </MdxRevealer>
 
-      {/* RELATED */}
-      {related.length > 0 && (
-        <footer className="mt-24 pt-10 border-t border-border">
-          <div className="font-mono text-xs text-text-dim uppercase tracking-widest mb-6">
-            // related
-          </div>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {related.map((r) => (
-              <li key={r.slug}>
-                <Link
-                  href={`/work/${r.slug}`}
-                  className="block border border-border bg-bg-elev p-5 hover:border-accent/50 hover:-translate-y-0.5 transition-[border-color,transform] duration-200 motion-safe:will-change-transform group"
-                >
-                  <div className="font-mono text-[10px] tracking-widest uppercase text-text-dim mb-2">
-                    {r.frontmatter.year} · {r.frontmatter.tags.join(", ")}
-                  </div>
-                  <div className="font-sans text-xl text-text group-hover:text-accent transition-colors">
-                    {r.frontmatter.title}
-                  </div>
-                  <p className="font-sans text-sm text-text-dim mt-2 line-clamp-2">
-                    {r.frontmatter.thesis}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      {next && next.slug !== slug && (
+        <footer className="mt-20 pt-8 border-t border-border">
+          <div className="label mb-3">next</div>
+          <Link href={`/work/${next.slug}/`} className="group block">
+            <div className="font-serif text-[30px] md:text-[40px] leading-tight text-text group-hover:text-accent transition-colors">
+              {next.frontmatter.title} →
+            </div>
+            <p className="mt-2 text-[16px] text-text-dim max-w-[60ch]">{next.frontmatter.thesis}</p>
+          </Link>
         </footer>
       )}
     </article>

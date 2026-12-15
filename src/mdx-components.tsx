@@ -7,27 +7,26 @@ import { Stat, Stats } from "@/components/mdx/stat";
 import { Quote } from "@/components/mdx/quote";
 import { Gallery } from "@/components/mdx/gallery";
 import { Details } from "@/components/mdx/details";
+import { Steps, Step } from "@/components/mdx/steps";
 
 const components: MDXComponents = {
   h1: ({ children }) => (
-    <h1 className="font-sans text-4xl md:text-5xl font-medium tracking-tight mb-6 mt-12 text-text">
+    <h1 className="font-serif text-4xl md:text-5xl tracking-tight mb-6 mt-12 text-text">
       {children}
     </h1>
   ),
   h2: ({ children }) => (
-    <h2 className="font-mono text-2xl font-medium mt-16 mb-5 text-text">
-      <span className="text-text-dim">## </span>
+    <h2 className="font-serif text-[26px] md:text-[30px] leading-tight mt-14 mb-4 text-text">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="font-mono text-xl font-medium mt-10 mb-4 text-text">
-      <span className="text-text-dim">### </span>
+    <h3 className="font-serif text-[21px] mt-10 mb-3 text-text">
       {children}
     </h3>
   ),
   p: ({ children }) => (
-    <p className="font-sans text-base md:text-[17px] leading-[1.75] text-text my-5 max-w-[68ch]">
+    <p className="font-sans text-[16px] md:text-[17px] leading-[1.75] text-text my-5 max-w-[66ch]">
       {children}
     </p>
   ),
@@ -82,6 +81,8 @@ const components: MDXComponents = {
   Quote,
   Gallery,
   Details,
+  Steps,
+  Step,
 };
 
 export function useMDXComponents(): MDXComponents {

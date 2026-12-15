@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav/nav";
 import { Footer } from "@/components/nav/footer";
@@ -17,20 +17,27 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 const SITE_URL = "https://bookofmorgan.github.io";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Morgan Swan · process notes from zero-to-one product work",
+    default: "Morgan Swan · psychology, language and AI",
     template: "%s · Morgan Swan",
   },
   description:
-    "Portfolio and process notes from zero-to-one product work. Hypotheses, canvases and the things that shipped.",
+    "Morgan Swan builds tools that help people understand themselves through their own words: a digital twin built from personal journals, a voice memo pipeline and research on language, memory and self-concept.",
   openGraph: {
-    title: "Morgan Swan · process notes from zero-to-one product work",
+    title: "Morgan Swan · psychology, language and AI",
     description:
-      "Portfolio and process notes from zero-to-one product work. Hypotheses, canvases and the things that shipped.",
+      "Morgan Swan builds tools that help people understand themselves through their own words: a digital twin built from personal journals, a voice memo pipeline and research on language, memory and self-concept.",
     url: SITE_URL,
     siteName: "Morgan Swan",
     type: "website",
@@ -39,24 +46,13 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Morgan Swan",
     description:
-      "Process notes from zero-to-one product work.",
+      "Morgan Swan builds tools that help people understand themselves through their own words: a digital twin built from personal journals, a voice memo pipeline and research on language, memory and self-concept.",
   },
   robots: {
     index: true,
     follow: true,
   },
 };
-
-// Synchronous theme init. Runs before paint to avoid FOUC.
-// Default is dark. Light only applies if explicitly stored.
-const themeInitScript = `
-(function () {
-  try {
-    var stored = localStorage.getItem('theme');
-    if (stored === 'light') document.documentElement.setAttribute('data-theme', 'light');
-  } catch (e) {}
-})();
-`;
 
 export default function RootLayout({
   children,
@@ -66,12 +62,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrains.variable} h-full`}
+      className={`${inter.variable} ${jetbrains.variable} ${newsreader.variable} h-full`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body className="min-h-full flex flex-col">
         <LenisProvider>
           <Nav />

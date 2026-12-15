@@ -1,0 +1,55 @@
+---
+title: VoiceWell
+thesis: Speak a thought into your phone and it files itself under categories you invented, with every correction remembered.
+role: Product, architecture and build
+dates: "Jul to Nov 2026"
+year: 2026
+tags: [voice, memory, build]
+featured: true
+order: 2
+---
+
+## The question
+
+Voice is the easiest way to get a thought out of your head. Walking, driving, half awake. The problem comes after: a folder of recordings nobody listens to again. I wanted to know what it takes for spoken thoughts to come back when you need them. And how much of the filing will a person let a machine do?
+
+This is the deliberate opposite of my [Digital Twin](/work/twin/). There, I do the interpreting and the machine only shows evidence. Here, the machine labels and files everything by design while the person corrects it.
+
+## What I built
+
+A background system on a Mac that picks up every new voice memo, transcribes it on the device and files each idea into a shared Notion workspace. I designed the product and the data model, wrote the specs and built it with AI coding tools. I ran a pilot with a creative-studio founder, who used it on her own machine.
+
+<Quote attribution="Design rule, August 2026">A category is created by being named, never by being inferred from subject matter.</Quote>
+
+## How it works
+
+<Steps>
+  <Step title="Capture">You record on your phone or watch. A watcher on the Mac notices the new memo within a few seconds.</Step>
+  <Step title="Transcribe on device">An open speech model transcribes the audio locally, about fifteen times faster than real time. Nothing goes to a cloud transcription service.</Step>
+  <Step title="Tidy">A small language model cleans up the transcript without rewording it and gives it a short title. The raw version is always kept.</Step>
+  <Step title="Split into ideas">Each paragraph becomes one entry with a single sentence that says what it is about, plus its type (note, to-do or idea), dates and topic.</Step>
+  <Step title="File">Entries land in categories you have created yourself. Say "add this to my neurotechnology list" and a Neurotechnology category exists from then on.</Step>
+  <Step title="Correct">Edits in Notion flow back to the system, so a correction is permanent. Saying "off the record" keeps a memo out of Notion entirely.</Step>
+</Steps>
+
+## What happened
+
+<Stats>
+  <Stat value="79" label="recordings processed in live use" />
+  <Stat value="33 h" label="of speech transcribed on device" />
+  <Stat value="3,656" label="ideas filed over 32 days" />
+</Stats>
+
+The first version had a fixed set of categories and treated most of what you said as a to-do. The pilot user disliked it. In her view it had filed her thinking into someone else's buckets. She wanted a home for ideas and had been handed a task list. I rebuilt it in four days with no built-in categories at all. The vocabulary is learned from what the person says and types. Matching works on meaning, so "airport", "airports" and "the airport thing" land in one place. Given 21 deliberately sloppy phrasings across seven threads, it produced exactly seven categories.
+
+Around 310 automated checks cover the stages. The system ran live from August to November.
+
+## What didn't work
+
+Five bugs appeared only on the live machine. None of my offline checks caught them. One would have made the system fail on every poll forever after a single deleted row. Another quietly rewrote every page in the workspace every five seconds, around 12,000 calls an hour. A third filled the disk with logs, which broke a promise I had made to the pilot user in person.
+
+I never measured filing accuracy properly. Almost every entry came out as a note, so the type labels were barely tested. The system can't tell speakers apart, so I scoped it to notes to self. It only runs on a Mac.
+
+## What I'd study next
+
+VoiceWell made me take the question of who does the interpreting seriously. The rebuild rested on a bet: people will accept machine filing if they own the categories and can overrule it for good. I'd like to test where that line sits: how much a system can organise a person's memories before they stop recognising the record as theirs. Do the categories someone invents for their own thoughts change how they see themselves over time?

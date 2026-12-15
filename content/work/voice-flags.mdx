@@ -1,0 +1,53 @@
+---
+title: Voice flagging demo
+thesis: A web page that listens to someone speak and flags language patterns linked to low mood as a prompt for a conversation with a professional.
+role: Designer and director of the build
+dates: "May 2026"
+year: 2026
+tags: [mental health, voice, safety]
+featured: true
+order: 3
+---
+
+## The question
+
+Could a person's own speech give an early signal that a conversation with a professional is worth having? And could software show that signal live without ever claiming to know what is wrong with them? I wanted to find out what a safe version of that interaction feels like.
+
+## What I built
+
+I built this for a health-tech founder working on mental-health screening. It is a single web page. You speak. A traffic light changes as you go. Each flag comes with a short reason, so the person sees which words triggered it.
+
+I designed and directed the build, with AI coding tools. They wrote much of the code. My own work was the specification, the safety rules and the decision about who is allowed to set the light.
+
+The detector is a port of the harmful-language module from my Digital Twin. It looks for six categories of language: identity-binding, absolutising, obligation-internalisation, helplessness, self-blame and catastrophising. These are my own categories. They are not a standard clinical instrument.
+
+<Quote attribution="Design rule, 2026">This surfaces signals worth a human check-in. It is not a diagnosis.</Quote>
+
+Two safety choices sit at the centre. The first is routing. The end-of-session report only says these patterns may be worth a conversation with a professional. It never names a condition or gives a score as a verdict. The second is storage. There is no save button and no stored record, because I did not want the demo to hold anyone's health data.
+
+## How it works
+
+<Steps>
+  <Step title="Listen">A real-time transcription service turns speech into text in the browser. It commits a segment after a pause of about a second and a half.</Step>
+  <Step title="Pre-filter">A cheap check looks for risk signals such as self-directed modal verbs or sweeping words like "always" and "never". If nothing fires, the segment counts as green and goes no further.</Step>
+  <Step title="Judge">Otherwise one language-model call reads the segment against the six categories and returns detections with a confidence.</Step>
+  <Step title="Set the light">The model alone sets the colour. Green is below 0.5 confidence, amber runs from 0.5 to 0.8 and red starts at 0.8.</Step>
+  <Step title="Explain">Simple word-count tools (sentiment and emotion lexicons plus a hedging count) only fill in the reason card. They never move the light.</Step>
+  <Step title="Report">When you stop, the page names a few themes and shows the routing-only report. Nothing is kept.</Step>
+</Steps>
+
+I kept word counts away from the light on purpose. My design judgement was that simple word counts over-flag any sincere speech. A person describing a hard week honestly will use negative words and absolute phrases. That is ordinary speech.
+
+## What happened
+
+The demo worked end to end as a prototype. I did not measure how often the flags were right, so I have no accuracy number to give. I also did not record whether it was shown to the founder or what came of it.
+
+## What didn't work
+
+It has never been checked against clinicians or against labelled data. I cannot say how often a flag is correct. I cannot say how many real signals it misses. The six categories come from my own reading of my own writing. It works in English only. It is a demo. The pre-filter is deliberately cautious, so it will let some patterns through.
+
+There is also a harder limit. A red light on a screen can still feel like a verdict, whatever the report says. I wrote the safety rules into the design, but I have not tested how a person feels when the light turns.
+
+## What I'd study next
+
+The open question is how people react to being flagged. I would test what changes in how someone describes themselves after seeing their own language reflected back with a reason. I would also ask whether routing language lands differently with clinicians than with the speaker. Validation against labelled speech from clinicians would come first.

@@ -1,10 +1,10 @@
 export function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col">
-      <div className="font-mono text-5xl md:text-6xl text-accent leading-none tracking-tight">
+      <div className="font-serif text-5xl md:text-6xl text-text leading-none tracking-tight">
         {value}
       </div>
-      <div className="font-mono text-[11px] tracking-[0.14em] uppercase text-text-dim mt-3">
+      <div className="label mt-3 normal-case leading-snug">
         {label}
       </div>
     </div>
@@ -20,7 +20,7 @@ export function Stat({ value, label }: { value: string; label: string }) {
 //   </Stats>
 export function Stats({ children }: { children: React.ReactNode }) {
   return (
-    <div className="not-prose grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 my-10">
+    <div className="not-prose grid grid-cols-1 sm:grid-cols-3 gap-8 my-10 py-8 border-y border-border max-w-[66ch]">
       {children}
     </div>
   );

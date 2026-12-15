@@ -4,24 +4,20 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Case studies in zero-to-one product work.",
+  description: "Projects in psychology, language and AI.",
 };
 
 export default function WorkIndexPage() {
   const items = getAllWork();
   return (
-    <div className="max-w-[1180px] mx-auto px-6 md:px-10 pt-12 md:pt-20 pb-24">
-      <header className="border-b border-border pb-10 mb-12">
-        <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-text-dim mb-6 flex items-center gap-2">
-          <span className="text-accent">$</span>
-          <span>ls ./work</span>
-        </div>
-        <h1 className="font-sans text-4xl md:text-5xl font-medium tracking-tight mb-4">
+    <div className="max-w-[1080px] mx-auto px-5 md:px-10 pt-10 md:pt-16 pb-16">
+      <header className="pb-10 mb-10 border-b border-border">
+        <div className="label mb-8">work</div>
+        <h1 className="font-serif text-[40px] md:text-[64px] leading-[1.05] tracking-[-0.01em] text-text">
           Work
         </h1>
-        <p className="font-sans text-lg text-text-dim max-w-[60ch]">
-          Case studies in zero-to-one product work. Hypotheses, canvases and
-          the things that shipped.
+        <p className="font-serif text-[21px] md:text-[26px] leading-[1.35] text-text-dim max-w-[40ch] mt-4">
+          Projects in psychology, language and AI, with earlier product work on the homepage.
         </p>
       </header>
       <WorkGrid items={items} />

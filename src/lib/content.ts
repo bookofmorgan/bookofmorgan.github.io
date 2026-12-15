@@ -7,27 +7,18 @@ import { z } from "zod";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
-// Taxonomy: real product-work verbs, not artifact filing labels.
-// research     — interviews, validation, JTBD, synthesis
-// design       — UX, UI, branding, visual identity
-// build        — code, AI engineering, prototypes, demos
-// strategy     — GTM, business model, positioning, value props
-// facilitation — workshops, alignment, retrospectives, team ops
-// venture      — 0-1 end-to-end, founder mode, customer development
-export const WorkTagSchema = z.enum([
-  "research",
-  "design",
-  "build",
-  "strategy",
-  "facilitation",
-  "venture",
-]);
+// Tags are free lowercase labels shown on cards (psychology, language, voice,
+// research, build, civic, health, venture...). Kept as plain strings so
+// content can evolve without code changes.
+export const WorkTagSchema = z.string().min(1);
 
 export const WorkFrontmatterSchema = z.object({
   title: z.string().min(1),
   thesis: z.string().min(1),
   role: z.string().min(1),
   year: z.number().int().min(2000).max(2100),
+  // Human-readable date range shown on cards, e.g. "Mar 2026 to now".
+  dates: z.string().optional(),
   tags: z.array(WorkTagSchema).min(1),
   heroImage: z.string().optional(),
   featured: z.boolean().optional().default(false),

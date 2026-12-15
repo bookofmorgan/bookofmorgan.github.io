@@ -4,21 +4,24 @@ import { MdxRevealer } from "@/components/motion/mdx-revealer";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "How I work, what I'm looking for.",
+  description: "Where I come from and how I got to psychology, language and AI.",
 };
 
 export default async function AboutPage() {
   const { default: AboutMDX } = await import("@/../content/about.mdx");
   const components = useMDXComponents();
   return (
-    <article className="max-w-[1180px] mx-auto px-6 md:px-10 pt-12 md:pt-20 pb-24">
-      <header className="border-b border-border pb-8 mb-12">
-        <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-text-dim mb-3 flex items-center gap-2">
-          <span className="text-accent">$</span>
-          <span>cat about.mdx</span>
-        </div>
+    <article className="max-w-[1080px] mx-auto px-5 md:px-10 pt-10 md:pt-16 pb-16">
+      <header className="pb-10 mb-10 border-b border-border">
+        <div className="label mb-8">about</div>
+        <h1 className="font-serif text-[40px] md:text-[64px] leading-[1.05] tracking-[-0.01em] text-text">
+          Morgan Swan
+        </h1>
+        <p className="font-serif text-[21px] md:text-[26px] leading-[1.35] text-text-dim max-w-[40ch] mt-4">
+          Designer and builder. Psychology, language and AI.
+        </p>
       </header>
-      <MdxRevealer className="prose-content max-w-[68ch]">
+      <MdxRevealer className="prose-content md:pl-[232px]">
         <AboutMDX components={components} />
       </MdxRevealer>
     </article>

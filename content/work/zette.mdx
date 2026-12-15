@@ -1,0 +1,58 @@
+---
+title: Zette
+thesis: An automatic council reporter that checks every spoken claim against its source and refuses to broadcast anything it cannot verify.
+role: Co-creator (spec, research, first pipeline)
+dates: "Aug to Nov 2026"
+year: 2026
+tags: [civic, language, build]
+featured: true
+order: 5
+---
+
+## The question
+
+How do people make sense of what their local council decides when almost every decision looks the same? I came to this at the Campaign Lab Council Data Hack Day at Newspeak House on 22 August 2026. The room was handed a large archive of council agendas and minutes. Most teams started building search boxes.
+
+## What I built
+
+Zette reads UK council agendas and minutes and produces a short weekly audio briefing with two hosts. Every spoken claim is traced to a quote in the source document.
+
+I co-created it with a developer I met at the hack day. He did most of the later engineering: about 83 of the 103 commits, including queueing, the refactor and the scheduler. I wrote the spec pack, the research corpus of 14 strands, the product brief and the pitch. I also wrote the first pipeline through the verify stage. That was 18 commits.
+
+## How it works
+
+<Steps>
+  <Step title="Ingest">Pull agendas, minutes and decision records for a council from the hack day archive.</Step>
+  <Step title="Triage">Drop procedural items such as confirming the last minutes. Keep decisions with a named place, an amount of money or a call-in.</Step>
+  <Step title="Extract">Turn each surviving item into claims, each tied to a quote from the source.</Step>
+  <Step title="Verify">Two checks. First a program confirms the quote really exists in the source text. Then a separate model pass checks that the claim is actually supported by that quote. If either check fails the claim is dropped.</Step>
+  <Step title="Compose and speak">Write a two-host script from verified claims only and render it as audio with show notes.</Step>
+  <Step title="Hold and publish">The first four episodes are held for a human to read against the sources. Publishing becomes automatic only after four clean verdicts.</Step>
+</Steps>
+
+The second check exists because a quote can be real while the claim around it is wrong. A line saying approval was deferred pending a viability assessment can be paraphrased as "approved" and still pass a text match. The spec includes test cases for exactly that.
+
+<Quote attribution="Product brief, 2026">Council decisions are near universal rubber stamps, so the story is never the decision. The story is the exception.</Quote>
+
+## What happened
+
+The research pass on the day found two things that shaped the design. Both come from one sample, so I treat them as leads.
+
+<Stats>
+  <Stat value="193 of 193" label="sampled decisions were approvals" />
+  <Stat value="243 of 320" label="listed councils active in the last 30 days" />
+</Stats>
+
+That changed the product. A summary of an approval is a summary of nothing. The useful thing to say is what departed from the usual pattern. Exceptions can be counted as facts instead of judged by a model. The gap in coverage also mattered: the archive looked national but was missing councils without telling anyone.
+
+The pipeline runs end to end locally for one London borough. I also like audio as a format here. Many people who care about a local decision will never read a 90-page committee pack.
+
+## What didn't work
+
+There are no evaluation results yet. The evaluation protocol is written, with a labelled test set and release blockers for quote matching, entailment and invented names, but I have not seen it run to completion. The two headline numbers come from one research pass on one day and were never audited. There has been no public launch and there are no listeners, so I can't say whether anyone finds this useful.
+
+The work so far tests whether claims are true. It says nothing about whether listeners understand them.
+
+## What I'd study next
+
+The question I care about now sits close to constructive communication. When a system tells someone that a local decision was the exception, how do they make sense of it? Do they trust the exception more than the routine? Do they stop paying attention to approvals altogether? I'd test this with residents listening to briefings with and without the exception surfaced. Then I'd ask them to explain back what happened and why it mattered.

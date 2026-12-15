@@ -1,0 +1,57 @@
+---
+title: Digital Twin
+thesis: A sentence-level model of my own writing that surfaces evidence about how I think and leaves the interpretation to me.
+role: Sole designer, builder and subject
+dates: "Mar 2026 to now"
+year: 2026
+tags: [psychology, language, build]
+featured: true
+order: 1
+---
+
+## The question
+
+I've kept a daily journal for years, in a fixed format: where I am, the date, whether the day was filling or draining, a line or two about why. I wanted to know what that record could tell me about the beliefs I run on. Most of them are invisible from the inside. A sentence like "I have to finish this before I'm allowed to rest" doesn't feel like a belief when you write it. It feels like a fact.
+
+So the question became practical. Can software read a person's own words closely enough to show them their patterns, without telling them what those patterns mean?
+
+## What I built
+
+A pipeline that turns my journals into a database where every sentence carries structure, tone and context. On top of it sits a dashboard where I read, group and name what I find. I designed the system, wrote the specs stage by stage and built it with AI coding tools across about 160 commits. I'm also its only subject so far.
+
+<Quote attribution="Design rule, March 2026">The system should surface the evidence and ask questions. The user does the cognitive work.</Quote>
+
+## How it works
+
+<Steps>
+  <Step title="Ingest">Raw journal text is split into sources, paragraphs and sentences. Only my own sentences are analysed; quoted speech from other people is set aside.</Step>
+  <Step title="Grammar">Each sentence is parsed for subject, tense, voice, negation and modality. "I must", "I can't" and "they always" look very different at this level.</Step>
+  <Step title="Tone">Each sentence gets sentiment scores and a hedging score, so I can see where I soften or overstate.</Step>
+  <Step title="Language patterns">A language model checks each paragraph for six patterns drawn from cognitive therapy: identity-binding, absolutising, obligation-internalisation, helplessness, self-blame and catastrophising. It stays silent on clean text and never flags a belief I describe having left behind.</Step>
+  <Step title="Circumstances">Each paragraph is described by its theme, activity and the people in it. Those descriptions are embedded and clustered, so situations that feel alike end up together.</Step>
+  <Step title="Human synthesis">In the dashboard I read a cluster and write a cause and effect pair myself: this kind of situation tends to fill or drain me. Each pair links back to the real entries that support it.</Step>
+</Steps>
+
+## What happened
+
+<Stats>
+  <Stat value="2,244" label="sentences analysed, from 595 paragraphs" />
+  <Stat value="74" label="language patterns flagged across six categories" />
+  <Stat value="10" label="life chapters mapped, childhood to now" />
+</Stats>
+
+Obligation-internalisation was the most common pattern in my writing, with 22 flags, followed by helplessness and self-blame at 18 each. Counted like that, a vague sense that I'm hard on myself becomes something I can point at and question.
+
+Each stage has its own automated checks that run before the next stage starts. The database lives on my machine.
+
+## What didn't work
+
+My first design had a language model extract themes, emotions and beliefs from every paragraph. I scrapped it before building it in full, because it automated away the thinking that makes reflection useful. If the machine names the pattern, I learn its label and nothing else.
+
+The first clustering grouped paragraphs by surface words. Everything set in Qatar landed in one pile, though those paragraphs described seven different situations. I replaced raw-text clustering with short descriptions of the circumstance, which fixed it.
+
+The pattern detector works poorly on text I had already edited, where it produces flags that are technically right and useless. It belongs on raw daily entries. And the honest limit: this is one person, rated by one person. No second rater has checked the flags. The dated journal record of close to 1,900 entries over three years isn't loaded yet, so there is no time series. I've also spent more time building it than it would have taken me to read my journals by hand. That cost is part of the finding.
+
+## What I'd study next
+
+Once the dated entries are in, the system can choose which past moments to bring back. That makes a real experiment possible: resurface different memories from a person's own record and track whether the way they describe themselves changes over weeks. It also needs to leave my laptop. I'd want to run it with other people, in more than one language, with a second human checking what the detector flags.
