@@ -8,7 +8,7 @@ export const hero = {
     "Writing allows you to take back control. It is the shell terminal to the inner workings of your mind.",
   quoteSource: "from my notes, March 2026",
   intro: [
-    "I'm a designer and builder working where psychology, language and AI meet. For the past year I've been building a digital twin from my own journals and voice memos. I'm testing what happens when software shows you your own words and leaves the meaning to you.",
+    "I'm a designer and builder working where psychology, language and AI meet. Since 2023 I've been studying my own journals and voice memos, first by hand and then with a digital twin I built for it. I'm testing whether a person can find the predictions they live by in their own words and rewrite the ones that are wrong, with software that shows the evidence and leaves the meaning to them.",
     "Before that I taught communication for close to a decade and built early products in healthcare, security and education. I grew up in Lviv, moved to the UK as a teenager and at some point fell in love with Barcelona.",
   ],
 };
@@ -26,7 +26,7 @@ export const research = {
   question:
     "Can an AI that resurfaces different memories from your own record change how you see yourself?",
   body: [
-    "People hold on to beliefs about themselves partly through the memories they keep returning to. My digital twin breaks my own writing down to single sentences and tags each one. That makes it possible to choose which past moments a system brings back. Then you can watch whether the way a person describes themselves shifts over time.",
+    "People hold on to beliefs about themselves partly through the memories they keep returning to. I would have said my own life had been mostly hard. When I counted my record, the moments that filled me outnumbered the ones that drained me nearly two to one. My digital twin keeps every passage of my journals linked to its source, which makes it possible to choose which past moments a system brings back. Then you can watch whether the way a person describes themselves shifts over time.",
     "Two rules from my own builds shape how I'd study it. The person names the pattern and the machine only shows evidence. And the study runs for months inside daily life, because that is where self-concept actually moves.",
     "It builds on work like Future You at the MIT Media Lab, where people talk with a simulated older self. I want to ask what happens over months with a person's real record. I'd also like to run it beyond the usual university sample, in Spanish, Ukrainian and Russian as well as English.",
   ],
