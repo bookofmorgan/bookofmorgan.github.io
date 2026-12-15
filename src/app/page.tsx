@@ -29,6 +29,10 @@ export default function HomePage() {
               >
                 {part.text}
               </del>
+            ) : part.block ? (
+              <span key={i} className="block">
+                {part.text}
+              </span>
             ) : (
               <span key={i}>{part.text}</span>
             ),

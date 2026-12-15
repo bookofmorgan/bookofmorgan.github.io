@@ -8,8 +8,9 @@ export const hero = {
   quote: [
     { text: "The mind is not to be trusted. " },
     { text: "Writing", struck: true },
-    { text: " Editing is thinking. It is the shell terminal to the inner voice." },
-  ] as { text: string; struck?: boolean }[],
+    { text: " Editing is thinking." },
+    { text: "It is the shell terminal to the inner voice.", block: true },
+  ] as { text: string; struck?: boolean; block?: boolean }[],
   quoteSource: "from my notes, March 2026",
   intro: [
     "I'm a designer and builder working where psychology, language and AI meet. Since 2023 I've been studying my own journals and voice memos, first by hand and then with a digital twin I built for it. I'm testing whether a person can find the predictions they live by in their own words and rewrite the ones that are wrong, with software that shows the evidence and leaves the meaning to them.",
