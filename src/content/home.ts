@@ -6,7 +6,7 @@ export const hero = {
   label: "designer and builder · psychology, language and ai",
   // Rendered with "Writing" struck through, as if edited in place.
   quote: [
-    { text: "The mind is not to be trusted. " },
+    { text: "The mind is not to be trusted.", block: true },
     { text: "Writing", struck: true },
     { text: " Editing is thinking." },
     { text: "It is the shell terminal to the inner voice.", block: true },
