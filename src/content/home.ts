@@ -3,7 +3,6 @@
 // no comma before and/or, no negative parallelism).
 
 export const hero = {
-  label: "designer and builder · psychology, language and ai",
   // Rendered with "Writing" struck through, as if edited in place.
   quote: [
     { text: "The mind is not to be trusted.", block: true },
@@ -11,7 +10,7 @@ export const hero = {
     { text: " Editing is thinking." },
     { text: "It is the shell terminal to the inner voice.", block: true },
   ] as { text: string; struck?: boolean; block?: boolean }[],
-  quoteSource: "from my notes, March 2026",
+  quoteSource: "field notes, March 2026",
   intro: [
     "I'm a designer and builder working where psychology, language and AI meet. Since 2023 I've been studying my own journals and voice notes, first by hand and then with a digital twin I built for it. I'm testing whether a person can find the predictions they live by in their own words and rewrite the ones that are wrong, with software that shows the evidence and leaves the meaning to them.",
     "Before that I taught communication for close to a decade and built early products in healthcare, security and education. I grew up in Lviv, moved to the UK as a teenager and at some point fell in love with Barcelona.",

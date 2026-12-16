@@ -19,7 +19,6 @@ export default function HomePage() {
     <div className="max-w-[1080px] mx-auto px-5 md:px-10">
       {/* HERO */}
       <section className="pt-14 md:pt-24 pb-12">
-        <div className="label mb-8">{hero.label}</div>
         <blockquote className="font-serif text-display leading-[1.05] md:text-hero md:leading-[1.0] tracking-[-0.02em] text-text text-balance">
           {hero.quote.map((part, i) =>
             part.struck ? (
