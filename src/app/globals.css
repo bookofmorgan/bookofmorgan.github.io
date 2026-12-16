@@ -19,7 +19,8 @@
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
 
   /* Type scale: major third (x1.25) from a 16px base. Only seven steps are used:
-     -1, 0, 1, 2, 4, 6, 8. Skipping steps keeps the hierarchy obvious.
+     -1, 0, 1, 2, 4, 6, 7. The hero is the top: sized so each of its first two
+     sentences holds one line on desktop. Skipping steps keeps the hierarchy obvious.
      Use these classes (text-meta ... text-hero); the default Tailwind sizes are off. */
   --text-*: initial;
   --text-meta: 0.8rem;        /* 12.8px  step -1  labels, nav, captions */
@@ -34,7 +35,7 @@
   --text-heading--line-height: 1.12;
   --text-display: 3.8147rem;  /* 61px    step 6   page titles, figures, hero on mobile */
   --text-display--line-height: 1.05;
-  --text-hero: 5.9605rem;     /* 95px    step 8   homepage hero */
+  --text-hero: 4.7684rem;     /* 76px    step 7   homepage hero, top of the scale */
   --text-hero--line-height: 1;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
