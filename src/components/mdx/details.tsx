@@ -16,7 +16,7 @@ export function Details({ summary, children }: DetailsProps) {
           [&::-webkit-details-marker]:hidden
           border border-border-bright
           px-5 py-3
-          font-mono text-sm text-accent
+          font-mono text-meta text-accent
           hover:border-accent hover:bg-bg-elev
           transition-colors
           flex items-center gap-3
@@ -24,10 +24,10 @@ export function Details({ summary, children }: DetailsProps) {
       >
         <span className="text-text-fade">$</span>
         <span>{summary || "cat full-case-study.mdx"}</span>
-        <span className="ml-auto font-mono text-[11px] text-text-fade group-open:hidden">
+        <span className="ml-auto font-mono text-meta text-text-fade group-open:hidden">
           [+] expand
         </span>
-        <span className="ml-auto font-mono text-[11px] text-text-fade hidden group-open:inline">
+        <span className="ml-auto font-mono text-meta text-text-fade hidden group-open:inline">
           [-] collapse
         </span>
       </summary>

@@ -22,7 +22,7 @@ export function Gallery({
             />
           </div>
           {item.caption && (
-            <figcaption className="font-mono text-[11px] text-text-dim">
+            <figcaption className="font-mono text-meta text-text-dim">
               {item.caption}
             </figcaption>
           )}

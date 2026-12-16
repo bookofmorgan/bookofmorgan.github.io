@@ -30,7 +30,7 @@ export function BeforeAfter({
             sizes="(max-width: 768px) 100vw, 400px"
             className="object-cover"
           />
-          <div className="absolute top-3 left-3 font-mono text-[10px] tracking-widest uppercase text-accent bg-bg/70 px-2 py-1 backdrop-blur-sm">
+          <div className="absolute top-3 left-3 font-mono text-meta tracking-widest uppercase text-accent bg-bg/70 px-2 py-1 backdrop-blur-sm">
             {label}
           </div>
         </div>

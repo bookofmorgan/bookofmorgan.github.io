@@ -1,7 +1,7 @@
 export function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col">
-      <div className="font-serif text-5xl md:text-6xl text-text leading-none tracking-tight">
+      <div className="font-serif text-heading text-text leading-none tracking-tight">
         {value}
       </div>
       <div className="label mt-3 normal-case leading-snug">

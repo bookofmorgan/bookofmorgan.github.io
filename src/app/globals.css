@@ -18,6 +18,25 @@
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
 
+  /* Type scale: major third (x1.25) from a 16px base. Only seven steps are used:
+     -1, 0, 1, 2, 4, 6, 8. Skipping steps keeps the hierarchy obvious.
+     Use these classes (text-meta ... text-hero); the default Tailwind sizes are off. */
+  --text-*: initial;
+  --text-meta: 0.8rem;        /* 12.8px  step -1  labels, nav, captions */
+  --text-meta--line-height: 1.5;
+  --text-body: 1rem;          /* 16px    step 0   reading text */
+  --text-body--line-height: 1.7;
+  --text-lead: 1.25rem;       /* 20px    step 1   lead lines, small headings */
+  --text-lead--line-height: 1.5;
+  --text-title: 1.5625rem;    /* 25px    step 2   project titles, quotes */
+  --text-title--line-height: 1.25;
+  --text-heading: 2.4414rem;  /* 39px    step 4   section and page headings */
+  --text-heading--line-height: 1.12;
+  --text-display: 3.8147rem;  /* 61px    step 6   page titles, figures, hero on mobile */
+  --text-display--line-height: 1.05;
+  --text-hero: 5.9605rem;     /* 95px    step 8   homepage hero */
+  --text-hero--line-height: 1;
+
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -89,7 +108,7 @@
 
   .text-mono-tag {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-meta);
     letter-spacing: 0.06em;
     text-transform: lowercase;
     color: var(--color-text-dim);
@@ -153,7 +172,7 @@
   .font-serif { font-family: var(--font-serif); }
   .label {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-meta);
     letter-spacing: 0.08em;
     text-transform: lowercase;
     color: var(--color-text-fade);

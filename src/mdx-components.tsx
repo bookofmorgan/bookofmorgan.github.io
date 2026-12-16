@@ -11,32 +11,32 @@ import { Steps, Step } from "@/components/mdx/steps";
 
 const components: MDXComponents = {
   h1: ({ children }) => (
-    <h1 className="font-serif text-4xl md:text-5xl tracking-tight mb-6 mt-12 text-text">
+    <h1 className="font-serif text-heading md:text-display tracking-tight mb-6 mt-12 text-text">
       {children}
     </h1>
   ),
   h2: ({ children }) => (
-    <h2 className="font-serif text-[26px] md:text-[30px] leading-tight mt-14 mb-4 text-text">
+    <h2 className="font-serif text-title md:text-heading leading-tight mt-14 mb-4 text-text">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="font-serif text-[21px] mt-10 mb-3 text-text">
+    <h3 className="font-serif text-lead mt-10 mb-3 text-text">
       {children}
     </h3>
   ),
   p: ({ children }) => (
-    <p className="font-sans text-[16px] md:text-[17px] leading-[1.75] text-text my-5 max-w-[66ch]">
+    <p className="font-sans text-body leading-[1.75] text-text my-5 max-w-[66ch]">
       {children}
     </p>
   ),
   ul: ({ children }) => (
-    <ul className="font-sans text-base leading-[1.75] my-5 max-w-[68ch] space-y-2 pl-6 list-disc marker:text-accent">
+    <ul className="font-sans text-body leading-[1.75] my-5 max-w-[68ch] space-y-2 pl-6 list-disc marker:text-accent">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="font-sans text-base leading-[1.75] my-5 max-w-[68ch] space-y-2 pl-6 list-decimal marker:text-text-dim">
+    <ol className="font-sans text-body leading-[1.75] my-5 max-w-[68ch] space-y-2 pl-6 list-decimal marker:text-text-dim">
       {children}
     </ol>
   ),
@@ -56,7 +56,7 @@ const components: MDXComponents = {
     <em className="italic text-text-dim">{children}</em>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="border-l-2 border-accent pl-6 my-8 font-sans italic text-text-dim text-lg max-w-[60ch]">
+    <blockquote className="border-l-2 border-accent pl-6 my-8 font-sans italic text-text-dim text-lead max-w-[60ch]">
       {children}
     </blockquote>
   ),
@@ -67,7 +67,7 @@ const components: MDXComponents = {
     </code>
   ),
   pre: ({ children }) => (
-    <pre className="font-mono text-sm bg-bg-elev border border-border p-5 my-6 overflow-x-auto leading-relaxed">
+    <pre className="font-mono text-meta bg-bg-elev border border-border p-5 my-6 overflow-x-auto leading-relaxed">
       {children}
     </pre>
   ),

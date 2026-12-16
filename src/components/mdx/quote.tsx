@@ -7,7 +7,7 @@ export function Quote({
 }) {
   return (
     <figure className="my-12 max-w-[68ch] border-l-2 border-accent pl-6">
-      <blockquote className="font-serif italic text-[24px] md:text-[28px] leading-snug text-text">
+      <blockquote className="font-serif italic text-title leading-snug text-text">
         {children}
       </blockquote>
       {attribution && (

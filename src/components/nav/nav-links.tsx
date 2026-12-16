@@ -14,7 +14,7 @@ const links = [
 export function NavLinks() {
   const pathname = usePathname();
   return (
-    <nav className="flex items-center font-mono text-[12px] md:text-[13px]">
+    <nav className="flex items-center font-mono text-meta">
       {links.map((link) => {
         const active = link.href.startsWith("/about") && pathname.startsWith("/about");
         return (

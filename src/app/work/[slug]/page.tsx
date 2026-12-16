@@ -49,24 +49,24 @@ export default async function WorkPage({ params }: PageProps) {
           </Link>
           {num && <span>{num}</span>}
         </div>
-        <h1 className="font-serif text-[40px] md:text-[64px] leading-[1.05] tracking-[-0.01em] text-text mb-6">
+        <h1 className="font-serif text-heading md:text-display leading-[1.05] tracking-[-0.01em] text-text mb-6">
           {fm.title}
         </h1>
-        <p className="font-serif text-[21px] md:text-[26px] leading-[1.35] text-text-dim max-w-[40ch] mb-10">
+        <p className="font-serif text-lead md:text-title leading-[1.35] text-text-dim max-w-[40ch] mb-10">
           {fm.thesis}
         </p>
         <dl className="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-8 max-w-[760px]">
           <div>
             <dt className="label mb-1">dates</dt>
-            <dd className="text-[15px] text-text">{fm.dates ?? fm.year}</dd>
+            <dd className="text-body text-text">{fm.dates ?? fm.year}</dd>
           </div>
           <div>
             <dt className="label mb-1">role</dt>
-            <dd className="text-[15px] text-text">{fm.role}</dd>
+            <dd className="text-body text-text">{fm.role}</dd>
           </div>
           <div className="col-span-2 md:col-span-1">
             <dt className="label mb-1">about</dt>
-            <dd className="text-[15px] text-text">{fm.tags.join(" · ")}</dd>
+            <dd className="text-body text-text">{fm.tags.join(" · ")}</dd>
           </div>
         </dl>
       </header>
@@ -79,10 +79,10 @@ export default async function WorkPage({ params }: PageProps) {
         <footer className="mt-20 pt-8 border-t border-border">
           <div className="label mb-3">next</div>
           <Link href={`/work/${next.slug}/`} className="group block">
-            <div className="font-serif text-[30px] md:text-[40px] leading-tight text-text group-hover:text-accent transition-colors">
+            <div className="font-serif text-heading leading-tight text-text group-hover:text-accent transition-colors">
               {next.frontmatter.title} →
             </div>
-            <p className="mt-2 text-[16px] text-text-dim max-w-[60ch]">{next.frontmatter.thesis}</p>
+            <p className="mt-2 text-body text-text-dim max-w-[60ch]">{next.frontmatter.thesis}</p>
           </Link>
         </footer>
       )}

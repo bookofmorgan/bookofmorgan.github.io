@@ -20,10 +20,10 @@ export function Step({
 }) {
   return (
     <li className="step grid grid-cols-[2.5rem_1fr] gap-x-4 py-5 border-b border-border">
-      <span className="step-num font-mono text-xs text-text-fade pt-1" aria-hidden="true" />
+      <span className="step-num font-mono text-meta text-text-fade pt-1" aria-hidden="true" />
       <div>
-        <div className="font-sans text-[17px] font-medium text-text">{title}</div>
-        <div className="font-sans text-[15px] leading-[1.7] text-text-dim mt-1">{children}</div>
+        <div className="font-sans text-body font-medium text-text">{title}</div>
+        <div className="font-sans text-body leading-[1.7] text-text-dim mt-1">{children}</div>
       </div>
     </li>
   );

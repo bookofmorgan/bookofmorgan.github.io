@@ -37,17 +37,17 @@ export default async function BlogPostPage({ params }: PageProps) {
   return (
     <article className="max-w-[1180px] mx-auto px-6 md:px-10 pt-12 md:pt-20 pb-24">
       <header className="border-b border-border pb-8 mb-12">
-        <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-text-dim mb-6 flex items-center gap-3">
+        <div className="font-mono text-meta tracking-[0.18em] uppercase text-text-dim mb-6 flex items-center gap-3">
           <Link href="/blog" className="hover:text-accent transition-colors">
             ← blog
           </Link>
           <span className="text-text-fade">/</span>
           <span>{slug}.mdx</span>
         </div>
-        <h1 className="font-sans text-4xl md:text-5xl font-medium tracking-tight mb-4 leading-tight">
+        <h1 className="font-sans text-heading md:text-display font-medium tracking-tight mb-4 leading-tight">
           {post.frontmatter.title}
         </h1>
-        <div className="font-mono text-xs text-text-dim">
+        <div className="font-mono text-meta text-text-dim">
           {new Date(post.frontmatter.publishedAt).toLocaleDateString("en-US", {
             year: "numeric",
             month: "long",

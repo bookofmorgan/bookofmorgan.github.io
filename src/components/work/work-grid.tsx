@@ -75,7 +75,7 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
                 className="group block border border-border bg-bg-elev hover:border-accent/50 hover:-translate-y-0.5 transition-[border-color,transform] duration-200 will-change-transform h-full"
               >
                 {/* editor-like title bar */}
-                <div className="border-b border-border px-4 py-2 flex items-center gap-2 font-mono text-[11px] text-text-dim">
+                <div className="border-b border-border px-4 py-2 flex items-center gap-2 font-mono text-meta text-text-dim">
                   <div className="flex gap-1">
                     <span className="w-2 h-2 rounded-full bg-border-bright" />
                     <span className="w-2 h-2 rounded-full bg-border-bright" />
@@ -84,22 +84,22 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
                   <span className="ml-2">{item.slug}.mdx</span>
                 </div>
                 <div className="p-6">
-                  <div className="font-mono text-[10px] tracking-widest uppercase text-text-dim mb-3 flex items-center gap-2">
+                  <div className="font-mono text-meta tracking-widest uppercase text-text-dim mb-3 flex items-center gap-2">
                     <span>{item.frontmatter.year}</span>
                     <span className="text-text-fade">·</span>
                     <span>{item.frontmatter.role}</span>
                   </div>
-                  <h2 className="font-sans text-2xl md:text-3xl font-medium text-text group-hover:text-accent transition-colors mb-3 leading-tight">
+                  <h2 className="font-sans text-title md:text-heading font-medium text-text group-hover:text-accent transition-colors mb-3 leading-tight">
                     {item.frontmatter.title}
                   </h2>
-                  <p className="font-sans text-[15px] text-text-dim leading-relaxed mb-6 max-w-[40ch]">
+                  <p className="font-sans text-body text-text-dim leading-relaxed mb-6 max-w-[40ch]">
                     {item.frontmatter.thesis}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {item.frontmatter.tags.map((t) => (
                       <span
                         key={t}
-                        className="font-mono text-[10px] tracking-wide uppercase border border-border-bright px-2 py-0.5 text-text-dim"
+                        className="font-mono text-meta tracking-wide uppercase border border-border-bright px-2 py-0.5 text-text-dim"
                       >
                         {t}
                       </span>
@@ -113,7 +113,7 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
       </motion.ul>
 
       {filtered.length === 0 && (
-        <div className="font-mono text-sm text-text-dim mt-12 text-center py-12 border border-dashed border-border">
+        <div className="font-mono text-meta text-text-dim mt-12 text-center py-12 border border-dashed border-border">
           // no work tagged{" "}
           <span className="text-accent">{filter}</span> yet
         </div>
@@ -137,14 +137,14 @@ function FilterChip({
     <button
       onClick={onClick}
       className={cn(
-        "font-mono text-xs px-3 py-1.5 border transition-colors lowercase flex items-center gap-2",
+        "font-mono text-meta px-3 py-1.5 border transition-colors lowercase flex items-center gap-2",
         active
           ? "border-accent text-accent"
           : "border-border-bright text-text-dim hover:text-text hover:border-text-dim",
       )}
     >
       <span>{label}</span>
-      <span className={cn("text-[10px]", active ? "text-accent/70" : "text-text-fade")}>
+      <span className={cn("text-meta", active ? "text-accent/70" : "text-text-fade")}>
         {count}
       </span>
     </button>
