@@ -109,7 +109,7 @@ export default function HomePage() {
             <p className="font-serif text-title md:text-heading leading-[1.2] text-text max-w-[28ch]">
               {research.question}
             </p>
-            <div className="mt-8 space-y-5 max-w-[62ch]">
+            <div className="mt-8 space-y-5 text-body max-w-[33em]">
               {research.body.map((p, i) => (
                 <p key={i} className="text-body leading-[1.7] text-text-dim">
                   {p}

@@ -26,17 +26,17 @@ const components: MDXComponents = {
     </h3>
   ),
   p: ({ children }) => (
-    <p className="font-sans text-body leading-[1.75] text-text my-5 max-w-[66ch]">
+    <p className="font-sans text-body leading-[1.75] text-text my-5 max-w-[33em]">
       {children}
     </p>
   ),
   ul: ({ children }) => (
-    <ul className="font-sans text-body leading-[1.75] my-5 max-w-[68ch] space-y-2 pl-6 list-disc marker:text-accent">
+    <ul className="font-sans text-body leading-[1.75] my-5 max-w-[34em] space-y-2 pl-6 list-disc marker:text-accent">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="font-sans text-body leading-[1.75] my-5 max-w-[68ch] space-y-2 pl-6 list-decimal marker:text-text-dim">
+    <ol className="font-sans text-body leading-[1.75] my-5 max-w-[34em] space-y-2 pl-6 list-decimal marker:text-text-dim">
       {children}
     </ol>
   ),

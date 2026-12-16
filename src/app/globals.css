@@ -18,14 +18,14 @@
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
 
-  /* Type scale: major third (x1.25) from a 16px base. Only seven steps are used:
-     -1, 0, 1, 2, 4, 6, 7. The hero is the top: sized so each of its first two
+  /* Type scale: major third (x1.25) from a 16px base. Six steps are used:
+     -1, 1, 2, 4, 6, 7 (body shares -1 with labels). The hero is the top: sized so each of its first two
      sentences holds one line on desktop. Skipping steps keeps the hierarchy obvious.
      Use these classes (text-meta ... text-hero); the default Tailwind sizes are off. */
   --text-*: initial;
   --text-meta: 0.8rem;        /* 12.8px  step -1  labels, nav, captions */
   --text-meta--line-height: 1.5;
-  --text-body: 1rem;          /* 16px    step 0   reading text */
+  --text-body: 0.8rem;        /* 12.8px  step -1  reading text (Morgan's call: small body, large hero) */
   --text-body--line-height: 1.7;
   --text-lead: 1.25rem;       /* 20px    step 1   lead lines, small headings */
   --text-lead--line-height: 1.5;
